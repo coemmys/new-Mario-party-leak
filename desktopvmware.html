@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>CanOS</title>
+<style>
+*{box-sizing:border-box}
+html,body{
+margin:0;width:100%;height:100%;overflow:hidden;
+font-family:Arial,sans-serif;
+background:#10131c;color:white;
+touch-action:none
+}
+#desktop{
+width:100%;height:100%;
+background:linear-gradient(135deg,#172554,#312e81,#111827);
+position:relative;
+overflow:hidden
+}
+#top{
+height:38px;background:#0008;
+display:flex;align-items:center;
+padding:0 12px;gap:15px;
+font-size:13px
+}
+#clock{margin-left:auto}
+.icon{
+position:absolute;width:75px;
+text-align:center;
+font-size:12px;
+cursor:pointer;
+padding:8px;border-radius:10px
+}
+.icon:active{background:#ffffff22}
+.emoji{font-size:38px;display:block}
+.window{
+position:absolute;
+width:360px;height:250px;
+background:#171923;
+border:1px solid #ffffff30;
+border-radius:12px;
+box-shadow:0 15px 45px #0008;
+overflow:hidden;
+display:none
+}
+.bar{
+height:34px;background:#252838;
+display:flex;align-items:center;
+padding:0 10px;
+font-size:13px;
+cursor:grab
+}
+.close{
+margin-left:auto;
+background:#ff453a;
+border:0;color:white;
+border-radius:50%;
+width:18px;height:18px;
+font-size:11px
+}
+.content{padding:12px;height:calc(100% - 34px);overflow:auto}
+button{
+background:#383d55;color:white;
+border:0;border-radius:7px;
+padding:8px 12px;
+margin:4px;
+font-weight:bold
+}
+button:active{transform:scale(.95)}
+input{
+background:#0b0d14;color:white;
+border:1px solid #555;
+padding:8px;border-radius:6px;
+width:100%
+}
+#terminal{
+background:#050607;
+color:#65ff7a;
+font-family:monospace;
+height:100%;
+padding:10px;
+overflow:auto
+}
+#termInput{
+background:transparent;border:0;outline:0;
+color:#65ff7a;font:14px monospace
+}
+.file{
+padding:12px;
+background:#252838;
+border-radius:8px;
+margin:6px 0
+}
+#taskbar{
+position:absolute;
+bottom:10px;
+left:50%;
+transform:translateX(-50%);
+background:#0009;
+backdrop-filter:blur(15px);
+padding:7px;
+border-radius:16px;
+display:flex;
+gap:5px
+}
+.task{
+width:48px;height:42px;
+font-size:23px;
+display:flex;
+align-items:center;
+justify-content:center
+}
+#calcDisplay{
+background:#090a0e;
+padding:12px;
+font-size:25px;
+text-align:right;
+border-radius:7px;
+margin-bottom:8px
+}
+.calc button{width:55px}
+</style>
+</head>
+
+<body>
+
+<div id="desktop">
+
+<div id="top">
+<b> CanOS</b>
+<span>System</span>
+<span>Apps</span>
+<span id="clock"></span>
+</div>
+
+<div class="icon" style="left:20px;top:60px" onclick="openWin('files')">
+<span class="emoji">📁</span>
+Files
+</div>
+
+<div class="icon" style="left:20px;top:150px" onclick="openWin('terminal')">
+<span class="emoji">⌨️</span>
+Terminal
+</div>
+
+<div class="icon" style="left:20px;top:240px" onclick="openWin('calc')">
+<span class="emoji">🧮</span>
+Calculator
+</div>
+
+<div class="icon" style="left:20px;top:330px" onclick="openWin('about')">
+<span class="emoji">💻</span>
+About
+</div>
+
+
+<div class="window" id="files" style="left:140px;top:80px">
+<div class="bar">
+📁 Files
+<button class="close" onclick="closeWin('files')">×</button>
+</div>
+<div class="content">
+<div class="file">📄 secret.txt</div>
+<div class="file">✈️ planes</div>
+<div class="file">🎮 games</div>
+<div class="file">🖼️ cool_picture.png</div>
+<div class="file">💾 system.dat</div>
+</div>
+</div>
+
+
+<div class="window" id="terminal" style="left:180px;top:120px">
+<div class="bar">
+⌨️ Terminal
+<button class="close" onclick="closeWin('terminal')">×</button>
+</div>
+
+<div id="terminalBody">
+CanOS Terminal v1.0<br>
+Type "help" for commands.<br><br>
+&gt; <input id="termInput" autocomplete="off">
+</div>
+</div>
+
+
+<div class="window" id="calc" style="left:220px;top:100px;width:310px;height:350px">
+<div class="bar">
+🧮 Calculator
+<button class="close" onclick="closeWin('calc')">×</button>
+</div>
+
+<div class="content calc">
+
+<div id="calcDisplay">0</div>
+
+<div>
+<button onclick="calc('7')">7</button>
+<button onclick="calc('8')">8</button>
+<button onclick="calc('9')">9</button>
+<button onclick="calc('/')">÷</button>
+</div>
+
+<div>
+<button onclick="calc('4')">4</button>
+<button onclick="calc('5')">5</button>
+<button onclick="calc('6')">6</button>
+<button onclick="calc('*')">×</button>
+</div>
+
+<div>
+<button onclick="calc('1')">1</button>
+<button onclick="calc('2')">2</button>
+<button onclick="calc('3')">3</button>
+<button onclick="calc('-')">−</button>
+</div>
+
+<div>
+<button onclick="calc('0')">0</button>
+<button onclick="calc('.')">.</button>
+<button onclick="calculate()">=</button>
+<button onclick="calc('+')">+</button>
+</div>
+
+<button onclick="clearCalc()">CLEAR</button>
+
+</div>
+</div>
+
+
+<div class="window" id="about" style="left:250px;top:130px;width:330px;height:230px">
+<div class="bar">
+💻 About CanOS
+<button class="close" onclick="closeWin('about')">×</button>
+</div>
+
+<div class="content">
+<h2>CanOS</h2>
+<p>Version 1.0</p>
+<p>A completely unnecessary operating system running inside one HTML file.</p>
+<p>CPU: Imagination Engine</p>
+<p>GPU: Browser Graphics</p>
+<p>RAM: Probably enough</p>
+<button onclick="alert('You found absolutely nothing. Probably.')">
+Do not press
+</button>
+</div>
+</div>
+
+
+<div id="taskbar">
+
+<div class="task" onclick="openWin('files')">📁</div>
+<div class="task" onclick="openWin('terminal')">⌨️</div>
+<div class="task" onclick="openWin('calc')">🧮</div>
+<div class="task" onclick="openWin('about')">💻</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+let z=10;
+
+function openWin(id){
+const w=document.getElementById(id);
+w.style.display="block";
+w.style.zIndex=++z;
+}
+
+function closeWin(id){
+document.getElementById(id).style.display="none";
+}
+
+
+/* CLOCK */
+
+function updateClock(){
+document.getElementById("clock").textContent=
+new Date().toLocaleTimeString([],{
+hour:"2-digit",
+minute:"2-digit"
+});
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+
+/* CALCULATOR */
+
+let expression="";
+
+function calc(x){
+expression+=x;
+document.getElementById("calcDisplay").textContent=expression;
+}
+
+function clearCalc(){
+expression="";
+document.getElementById("calcDisplay").textContent="0";
+}
+
+function calculate(){
+try{
+expression=String(Function(
+"return "+expression
+)());
+
+document.getElementById("calcDisplay").textContent=expression;
+}catch{
+expression="";
+document.getElementById("calcDisplay").textContent="ERROR";
+}
+}
+
+
+/* TERMINAL */
+
+const terminalInput=document.getElementById("termInput");
+const terminalBody=document.getElementById("terminalBody");
+
+terminalInput.addEventListener("keydown",e=>{
+
+if(e.key!=="Enter")return;
+
+const command=terminalInput.value.trim().toLowerCase();
+
+terminalInput.remove();
+
+let output="";
+
+if(command==="help"){
+output=
+"help — show commands<br>"+
+"clear — clear terminal<br>"+
+"hello — say hello<br>"+
+"date — show date<br>"+
+"plane — ???<br>"+
+"matrix — ???<br>"+
+"reboot — definitely not";
+}
+
+else if(command==="hello"){
+output="Hello, pilot. ✈️";
+}
+
+else if(command==="date"){
+output=new Date().toString();
+}
+
+else if(command==="clear"){
+terminalBody.innerHTML="";
+}
+
+else if(command==="plane"){
+output=
+"Loading aircraft systems...<br>"+
+"ENG 1: ONLINE<br>"+
+"ENG 2: ONLINE<br>"+
+"FLAPS: READY<br>"+
+"ALT: 35,000 FT<br>"+
+"STATUS: WHY ARE YOU IN A TERMINAL?";
+}
+
+else if(command==="matrix"){
+for(let i=0;i<20;i++){
+output+="01001001 01001110 01000011<br>";
+}
+}
+
+else if(command==="reboot"){
+output=
+"Rebooting...<br><br>"+
+"Just kidding.";
+}
+
+else if(command===""){
+output="";
+}
+
+else{
+output="Command not found: "+command;
+}
+
+terminalBody.innerHTML+=
+"<br>"+output+
+"<br><br>&gt; <input id='termInput' autocomplete='off'>";
+
+const newInput=document.getElementById("termInput");
+newInput.focus();
+
+});
+
+
+/* DRAG WINDOWS */
+
+document.querySelectorAll(".window").forEach(win=>{
+
+const bar=win.querySelector(".bar");
+
+let dragging=false;
+let offsetX=0;
+let offsetY=0;
+
+bar.addEventListener("pointerdown",e=>{
+
+if(e.target.classList.contains("close"))return;
+
+dragging=true;
+
+const r=win.getBoundingClientRect();
+
+offsetX=e.clientX-r.left;
+offsetY=e.clientY-r.top;
+
+win.setPointerCapture(e.pointerId);
+win.style.zIndex=++z;
+});
+
+bar.addEventListener("pointermove",e=>{
+
+if(!dragging)return;
+
+let x=e.clientX-offsetX;
+let y=e.clientY-offsetY;
+
+x=Math.max(0,Math.min(innerWidth-win.offsetWidth,x));
+y=Math.max(38,Math.min(innerHeight-win.offsetHeight,y));
+
+win.style.left=x+"px";
+win.style.top=y+"px";
+});
+
+bar.addEventListener("pointerup",()=>{
+dragging=false;
+});
+
+});
+
+
+/* START WITH ABOUT WINDOW */
+
+setTimeout(()=>{
+openWin("about");
+},300);
+
+</script>
+
+</body>
+</html>
